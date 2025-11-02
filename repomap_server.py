@@ -306,7 +306,7 @@ async def search_identifiers(
         include_references: Whether to include reference occurrences
     
     Returns:
-        Dictionary containing search results or error message
+        Dictionary containing search results with absolute file paths for clickable links in VSCode
     """
     if not os.path.isdir(project_root):
         return {"error": f"Project root directory not found: {project_root}"}
@@ -366,11 +366,12 @@ async def search_identifiers(
             
             if context:
                 results.append({
-                    "file": tag.rel_fname,
+                    "file": tag.rel_fname,  # Use relative path for VSCode compatibility
                     "line": tag.line,
                     "name": tag.name,
                     "kind": tag.kind,
-                    "context": context
+                    "context": context,
+                    "absolute_path": file_path  # Keep absolute path as separate field
                 })
 
         return {"results": results}
